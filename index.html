@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cafetería Canelita | Café & Pasteleria</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Tipografia  -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ac-yellow-bg: #FFF6C8;
+      --ac-yellow-soft: #FFF1A8;
+      --ac-yellow-cream: #FFFDF2;
+      --ac-yellow-row: #faea9b;
+      --ac-yellow-highlight: #ffe66c;
+      --ac-yellow-mid: #f5d25e;
+      --ac-yellow-deep: #dbb43e;
+      --ac-yellow-dark: #977201;
+      --ac-yellow-pill: #e4c554;
+      --ac-coral: #FF8E7E;
+      --ac-coral-deep: #E56B5B;
+      --ac-brown: #563F2E;
+      --ac-brown-soft: #7B5E47;
+      --ac-dash: #DFC66E;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--ac-yellow-bg);
+      background-image: radial-gradient(rgba(240, 231, 185, 0.75) 2px, transparent 2px);
+      background-size: 36px 36px;
+      color: var(--ac-brown);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Barra superior */
+    .navbar-canelita {
+      background: linear-gradient(180deg, #FFF5C0 0%, #FCE788 100%);
+      border-bottom: 3px solid var(--ac-yellow-mid);
+      box-shadow: 0 5px 14px rgba(166, 124, 0, 0.14);
+    }
+
+    .logo-wrapper {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--ac-yellow-deep);
+      background-color: var(--ac-yellow-cream);
+      box-shadow: 0 3px 8px rgba(86, 63, 46, 0.16);
+    }
+
+    .logo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-link {
+      color: var(--ac-brown) !important;
+      font-weight: 800;
+      border-radius: 22px;
+      padding: 0.45rem 1rem !important;
+      transition: all 0.18s ease;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background-color: var(--ac-yellow-highlight);
+      color: var(--ac-brown) !important;
+      box-shadow: 0 3px 0 rgba(86, 63, 46, 0.16);
+    }
+
+    /* Portada */
+    .hero-section {
+      padding: 6.6rem 0 2.4rem;
+    }
+
+    .ac-board {
+      background-color: var(--ac-yellow-cream);
+      border: 3px solid #FFFFFF;
+      border-radius: 28px;
+      box-shadow: 0 8px 0 rgba(217, 173, 38, 0.28), 0 14px 24px rgba(166, 124, 0, 0.14);
+      overflow: hidden;
+    }
+
+    .ac-board-header {
+      background: linear-gradient(90deg, #FFE678 0%, #FFD644 60%, #F7C638 100%);
+      padding: 0.7rem 1.4rem;
+      border-bottom: 2px dashed rgba(86, 63, 46, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .ac-pill-badge {
+      background-color: var(--ac-yellow-cream);
+      color: var(--ac-brown);
+      border: 2px solid var(--ac-yellow-deep);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .hero-logo-card {
+      background-color: var(--ac-yellow-soft);
+      border-radius: 26px;
+      padding: 0.9rem;
+      border: 3px solid var(--ac-yellow-mid);
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .hero-logo-card img {
+      width: 100%;
+      border-radius: 18px;
+      display: block;
+    }
+
+    /* Lista */
+    .ac-menu-list {
+      background-color: var(--ac-yellow-cream);
+      border: 3px solid #FFFFFF;
+      border-radius: 28px;
+      padding: 1.2rem 1.4rem;
+      box-shadow: 0 8px 0 rgba(217, 173, 38, 0.28), 0 14px 24px rgba(166, 124, 0, 0.14);
+    }
+
+    .menu-card {
+      background-color: var(--ac-yellow-row);
+      border: 2px solid transparent;
+      border-bottom: 2px dashed var(--ac-dash);
+      border-radius: 20px;
+      height: 100%;
+      overflow: hidden;
+      transition: all 0.18s ease;
+    }
+
+    .menu-card:hover {
+      background-color: var(--ac-yellow-highlight);
+      border-color: var(--ac-yellow-deep);
+      transform: translateY(-3px);
+    }
+
+    .menu-banner {
+      padding: 0.85rem 1.2rem;
+      border-bottom: 2px dashed rgba(86, 63, 46, 0.2);
+      background-color: var(--ac-yellow-soft);
+    }
+
+    .price-tag {
+      background-color: var(--ac-yellow-highlight);
+      color: var(--ac-brown);
+      border: 2px solid var(--ac-yellow-deep);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      padding: 0.22rem 0.8rem;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .btn-ac {
+      border-radius: 999px;
+      font-weight: 800;
+      min-height: 46px;
+      padding: 0.65rem 1.4rem;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 0 rgba(86, 63, 46, 0.2);
+      transition: all 0.18s ease;
+    }
+
+    .btn-ac:hover {
+      transform: translateY(-2px);
+    }
+
+    .filter-pill {
+      border-radius: 999px;
+      padding: 0.5rem 1.15rem;
+      min-height: 44px;
+      font-weight: 800;
+      background-color: var(--ac-yellow-row);
+      color: var(--ac-brown);
+      border: 2px solid var(--ac-yellow-mid);
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill.active, .filter-pill:hover {
+      background-color: var(--ac-yellow-highlight);
+      color: var(--ac-brown);
+      border-color: var(--ac-yellow-deep);
+      box-shadow: 0 3px 0 rgba(86, 63, 46, 0.16);
+    }
+
+    .form-control, .form-select {
+      border-radius: 16px;
+      border: 2px solid var(--ac-yellow-mid);
+      background-color: var(--ac-yellow-cream);
+      color: var(--ac-brown);
+      font-weight: 700;
+      min-height: 46px;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--ac-yellow-deep);
+      box-shadow: 0 0 0 0.2rem rgba(245, 206, 75, 0.45);
+      background-color: #FFFFFF;
+    }
+
+    footer {
+      background: linear-gradient(90deg, #E8C038 0%, #CFA21E 100%);
+      color: var(--ac-brown);
+      border-top: 3px dashed var(--ac-yellow-cream);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACION -->
+  <nav class="navbar navbar-expand-lg navbar-canelita fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#inicio">
+        <div class="logo-wrapper">
+          <img src="logo-canelita.jpg" alt="Logo Cafetería Canelita" />
+        </div>
+        <span class="brand-font fw-bold fs-4" style="color: var(--ac-brown);">Canelita: Cafeteria & Reposteria</span>
+      </a>
+
+      <button class="navbar-toggler border-2 rounded-4 p-2" style="border-color: var(--ac-brown);" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto gap-1 text-center">
+          <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menú</a></li>
+          <li class="nav-item"><a class="nav-link" href="#personalizar">Bebidas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reservar">Reservar</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PORTADA -->
+  <header id="inicio" class="hero-section">
+    <div class="container">
+      <div class="ac-board">
+        <div class="ac-board-header">
+          <span class="brand-font fw-bold" style="color: var(--ac-brown);">🍃 Catálogo de la Cafetería</span>
+            <span class="ac-pill-badge">Jorge Iñaki Pérez López | N.24305050340343 | 5AVP</span>
+        </div>
+        <div class="p-4 p-md-5">
+          <div class="row align-items-center gy-4">
+            <div class="col-12 col-lg-7 text-center text-lg-start">
+              <h1 class="display-4 fw-bold mb-3">
+                Bienvenid@ a <span style="color: var(--ac-yellow-dark);">Canelita</span>
+              </h1>
+              <p class="lead mb-4" style="color: var(--ac-brown-soft);">
+                Una Cafeteria inspirada por los sabores de los residentes, pensada para sentirse como ese rincón de confianza al que siempre queremos volver. Preparamos bebidas cálidas, recetas y antojos cotidianos con mucho cariño.
+              </p>
+              <a href="#menu" class="btn btn-ac" style="background-color: var(--ac-yellow-highlight); color: var(--ac-brown); border-color: var(--ac-yellow-deep);">
+                Ver Menú
+              </a>
+            </div>
+
+            <div class="col-12 col-lg-5 text-center">
+              <div class="hero-logo-card">
+                <img src="logo-canelita.jpg" alt="Canelita tomando café" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <section id="menu" class="py-3">
+    <div class="container">
+      <div class="ac-menu-list">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-2" style="border-bottom: 2px dashed var(--ac-dash);">
+          <h2 class="fw-bold mb-0">Nuestro Menú</h2>
+
+          <div class="d-flex flex-wrap gap-2" id="filter-buttons">
+            <button class="filter-pill active" data-filter="todos">Todos</button>
+            <button class="filter-pill" data-filter="calientes">Cafés Calientes</button>
+            <button class="filter-pill" data-filter="frias">Bebidas Frías</button>
+            <button class="filter-pill" data-filter="postres">Postres</button>
+          </div>
+        </div>
+
+        <div class="row g-3" id="menu-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONALIZADOR PARA BEBIDA -->
+  <section id="personalizar" class="py-3">
+    <div class="container">
+      <div class="ac-board">
+        <div class="ac-board-header">
+          <h2 class="brand-font fw-bold fs-4 mb-0" style="color: var(--ac-brown);">Arma tu Bebida</h2>
+          <span class="ac-pill-badge">A Medida</span>
+        </div>
+        <div class="p-4">
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-4">
+              <label class="form-label fw-bold">Base</label>
+              <select class="form-select" id="base-select">
+                <option value="Latte Canela" data-price="65">Latte Canela ($65)</option>
+                <option value="Matcha Isla" data-price="72">Matcha Isla ($72)</option>
+                <option value="Choco Nube" data-price="68">Choco Nube ($68)</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label fw-bold">Leche</label>
+              <select class="form-select" id="leche-select">
+                <option value="Entera" data-price="0">Entera (+$0)</option>
+                <option value="Avena" data-price="10">Avena (+$10)</option>
+                <option value="Almendra" data-price="10">Almendra (+$10)</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-4 text-center">
+              <div class="price-tag fs-5 mb-2" id="custom-total">$65 MXN</div>
+              <button class="btn btn-ac w-100" id="custom-btn" style="background-color: var(--ac-yellow-highlight); color: var(--ac-brown); border-color: var(--ac-yellow-deep);">
+                Elegir Bebida
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVACION -->
+  <section id="reservar" class="py-3 pb-4">
+    <div class="container">
+      <div class="ac-board mx-auto" style="max-width: 820px;">
+        <div class="ac-board-header">
+          <h2 class="brand-font fw-bold fs-4 mb-0" style="color: var(--ac-brown);">Reservar Mesa</h2>
+          <span class="ac-pill-badge">Tu Lugar</span>
+        </div>
+        <div class="p-4">
+          <form id="reservation-form" class="row g-3">
+            <div class="col-12 col-sm-6">
+              <label for="res-nombre" class="form-label fw-bold">Nombre</label>
+              <input type="text" class="form-control" id="res-nombre" placeholder="Tu nombre" required />
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="res-fecha" class="form-label fw-bold">Fecha</label>
+              <input type="date" class="form-control" id="res-fecha" required />
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-ac w-100" style="background-color: var(--ac-coral); color: #ffffff; border-color: var(--ac-coral-deep);">
+                Confirmar Reservación
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PAGINA -->
+  <footer class="py-4 text-center">
+    <div class="container">
+      <span class="brand-font fw-bold fs-5">Canelita: Cafeteria & Pasteleria</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const productos = [
+      { nombre: "Latte Canelita", categoria: "calientes", precio: 68, desc: "Café suave con canela y espuma pastel." },
+      { nombre: "Capuchino Isla", categoria: "calientes", precio: 70, desc: "Espresso con leche cremosa y vainilla." },
+      { nombre: "Matcha Frío", categoria: "frias", precio: 75, desc: "Matcha refrescante con hielo y avena." },
+      { nombre: "Malteada Durazno", categoria: "frias", precio: 78, desc: "Batido dulce de durazno con crema." },
+      { nombre: "Rol de Canela", categoria: "postres", precio: 58, desc: "Pan suave horneado con glaseado dulce." },
+      { nombre: "Pastelito Hoja", categoria: "postres", precio: 64, desc: "Bizcocho pastel con betún de menta." }
+    ];
+
+    const menuGrid = document.getElementById("menu-grid");
+    const filterButtons = document.querySelectorAll(".filter-pill");
+
+    function renderMenu(filtro = "todos") {
+      menuGrid.innerHTML = "";
+      const lista = filtro === "todos" ? productos : productos.filter(p => p.categoria === filtro);
+
+      lista.forEach(item => {
+        const col = document.createElement("div");
+        col.className = "col-12 col-md-6 col-lg-4";
+        col.innerHTML = `
+          <div class="menu-card d-flex flex-column">
+            <div class="menu-banner">
+              <h4 class="fw-bold mb-0">${item.nombre}</h4>
+            </div>
+            <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
+              <p class="mb-3" style="color: var(--ac-brown-soft);">${item.desc}</p>
+              <div><span class="price-tag">$${item.precio} MXN</span></div>
+            </div>
+          </div>
+        `;
+        menuGrid.appendChild(col);
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMenu(btn.dataset.filter);
+      });
+    });
+
+    const baseSelect = document.getElementById("base-select");
+    const lecheSelect = document.getElementById("leche-select");
+    const customTotal = document.getElementById("custom-total");
+
+    function updateTotal() {
+      const p1 = Number(baseSelect.selectedOptions[0].dataset.price);
+      const p2 = Number(lecheSelect.selectedOptions[0].dataset.price);
+      customTotal.textContent = `$${p1 + p2} MXN`;
+    }
+
+    baseSelect.addEventListener("change", updateTotal);
+    lecheSelect.addEventListener("change", updateTotal);
+
+    document.getElementById("custom-btn").addEventListener("click", () => {
+      alert(`Bebida seleccionada: ${baseSelect.value} con leche ${lecheSelect.value} (${customTotal.textContent})`);
+    });
+
+    document.getElementById("res-fecha").valueAsDate = new Date();
+    document.getElementById("reservation-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("res-nombre").value.trim();
+      const fecha = document.getElementById("res-fecha").value;
+      alert(`¡Reservación lista para ${nombre} el ${fecha}!`);
+      e.target.reset();
+      document.getElementById("res-fecha").valueAsDate = new Date();
+    });
+
+    renderMenu();
+  </script>
+</body>
+</html>
